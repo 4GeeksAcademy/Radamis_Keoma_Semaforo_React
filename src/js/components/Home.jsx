@@ -1,26 +1,36 @@
-import React from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+import React, { useState } from "react";
+
 
 //create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+	const [color, setColor] = useState("");
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+	function añadirSelected(newColor) {
+		setColor(newColor);
+	}
+
+	return (
+		<div className="container semaforo">
+			<button
+				onClick={() => añadirSelected('rojo')}
+				className={`rojo ${color === 'rojo' ? 'selected' : ''}`} >
+				<div className="rojo"><div className="msj">No siga cabrón</div></div>
+			</button>
+
+			<button
+				onClick={() => añadirSelected('amarillo')}
+				className={`amarillo ${color === 'amarillo' ? 'selected' : ''}`}
+			>
+				<div className="amarillo"><div className="msj">Calma papi, tranquilo</div></div>
+			</button>
+
+			<button
+				onClick={() => añadirSelected('verde')}
+				className={`verde ${color === 'verde' ? 'selected' : ''}`}
+			>
+				<div className="verde"><div className="msj">Dale con todo!</div></div>
+			</button>
 		</div>
 	);
 };
